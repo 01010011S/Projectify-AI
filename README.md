@@ -145,25 +145,11 @@ npm install
 ```
 
 ### Step 3: Environment Configuration
-Create a `.env` file in the `backend` directory:
-```env
-# Server Configuration
-PORT=5000
-NODE_ENV=development
-
-# Firebase Configuration
-FIREBASE_PROJECT_ID=your-project-id
-FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n..."
-FIREBASE_CLIENT_EMAIL=firebase-adminsdk-...@your-project.iam.gserviceaccount.com
-FIREBASE_DATABASE_URL=https://your-project.firebaseio.com
-
-# Gemini AI Configuration
-GEMINI_API_KEY=your-gemini-api-key
-GEMINI_MODEL=gemini-1.5-pro
-
-# CORS Configuration
-FRONTEND_URL=http://localhost:5500,http://localhost:3000
+Copy the example file and fill in your own values:
+```bash
+cp .env.example .env
 ```
+Use your **own** Firebase project and Gemini API key. Never commit `.env`.
 
 ### Step 4: Frontend Setup
 The frontend is static HTML/CSS/JS. No build process required. You can serve it using any static file server.
@@ -172,7 +158,7 @@ The frontend is static HTML/CSS/JS. No build process required. You can serve it 
 1. Go to Firebase Console → Project Settings → Service Accounts
 2. Generate a new private key
 3. Save the JSON file as `firebase-service-account.json` in the `backend` directory
-4. Update the `.env` file with the credentials from the JSON file
+4. Set `FIREBASE_SERVICE_ACCOUNT=./firebase-service-account.json` in `.env` (this file is git-ignored, never commit it)
 
 ### Step 6: Run the Application
 ```bash
@@ -259,7 +245,7 @@ Test coverage includes:
 ## 🔧 Configuration
 
 ### Environment Variables
-See the complete list of environment variables in `backend/.env.example` (create one if needed).
+See the complete list of environment variables in `backend/.env.example`.
 
 ### CORS Configuration
 Configure allowed origins in the `FRONTEND_URL` environment variable:
@@ -278,7 +264,9 @@ const limiter = rateLimit({
 
 ## 🤝 Contributing
 
-We welcome contributions! Please follow these steps:
+We welcome contributions! This project is part of **Open Source Sprint 2026**: see [CONTRIBUTING.md](CONTRIBUTING.md) and issues labeled `easy` / `good first issue` and `medium`.
+
+Quick steps:
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
