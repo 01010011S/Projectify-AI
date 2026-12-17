@@ -450,4 +450,23 @@
     }
 }
 
+
+/* Inline Form Validation Errors */
+.form-error {
+    display: block;
+    color: #f94144;
+    font-size: 0.85rem;
+    margin-top: 6px;
+    font-weight: 500;
+}
+
+.form-group input.input-error {
+    border-color: #f94144;
+}
+
+.form-group input.input-error:focus {
+    border-color: #f94144;
+    box-shadow: 0 0 0 3px rgba(249, 65, 68, 0.1);
+}
+
 /* Dashboard-specific styles will be added in dashboard.css */

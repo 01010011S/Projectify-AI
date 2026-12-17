@@ -262,16 +262,112 @@ class AuthService {
 
 const authService = new AuthService();
 
-// --- GLOBAL EXPORTS (Fixes the "Not a function" error) ---
 
-window.handleRegister = async (fullName, email, password) => {
+// --- GLOBAL EXPORTS & INLINE VALIDATION ---
+
+// Display an inline validation error below an input
+function showFieldError(inputId, message) {
+    const input = document.getElementById(inputId);
+    if (!input) return;
+
+    let errorEl = document.getElementById(`${inputId}Error`);
+
+    if (!errorEl) {
+        errorEl = document.createElement('span');
+        errorEl.id = `${inputId}Error`;
+        errorEl.className = 'form-error';
+        errorEl.setAttribute('role', 'alert');
+        input.insertAdjacentElement('afterend', errorEl);
+    }
+
+    errorEl.textContent = message;
+    input.classList.add('input-error');
+    input.setAttribute('aria-invalid', 'true');
+}
+
+// Clear an inline validation error
+function clearFieldError(inputId) {
+    const input = document.getElementById(inputId);
+    const errorEl = document.getElementById(`${inputId}Error`);
+
+    if (errorEl) errorEl.remove();
+
+    if (input) {
+        input.classList.remove('input-error');
+        input.removeAttribute('aria-invalid');
+    }
+}
+
+// Validate email format
+function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+// Validate registration form
+function validateRegistration(email, password, confirmPassword) {
+    let isValid = true;
+
+    if (!isValidEmail(email)) {
+        showFieldError('registerEmail', 'Please enter a valid email address.');
+        isValid = false;
+    } else {
+        clearFieldError('registerEmail');
+    }
+
+    if (password.length < 6) {
+        showFieldError('registerPassword', 'Password must be at least 6 characters long.');
+        isValid = false;
+    } else {
+        clearFieldError('registerPassword');
+    }
+
+    if (password !== confirmPassword) {
+        showFieldError('registerConfirmPassword', 'Passwords do not match.');
+        isValid = false;
+    } else {
+        clearFieldError('registerConfirmPassword');
+    }
+
+    return isValid;
+}
+
+// Validate login form
+function validateLogin(email) {
+    if (!isValidEmail(email)) {
+        showFieldError('loginEmail', 'Please enter a valid email address.');
+        return false;
+    }
+
+    clearFieldError('loginEmail');
+    return true;
+}
+
+// Clear errors as users correct their input
+[
+    'loginEmail',
+    'registerEmail',
+    'registerPassword',
+    'registerConfirmPassword'
+].forEach(inputId => {
+    const input = document.getElementById(inputId);
+
+    if (input) {
+        input.addEventListener('input', () => clearFieldError(inputId));
+    }
+});
+
+window.handleRegister = async (fullName, email, password, confirmPassword) => {
+    if (!validateRegistration(email, password, confirmPassword)) {
+        return;
+    }
+
     const statusEl = document.getElementById('authStatus');
+
     if (statusEl) {
         statusEl.textContent = 'Creating account...';
         statusEl.style.display = 'block';
     }
 
-    // ✅ Pass arguments in the correct order: (email, password, displayName)
     const result = await authService.register(email, password, fullName);
 
     if (result.success) {
@@ -283,14 +379,19 @@ window.handleRegister = async (fullName, email, password) => {
 };
 
 window.handleLogin = async (email, password) => {
+    if (!validateLogin(email)) {
+        return;
+    }
+
     const statusEl = document.getElementById('authStatus');
+
     if (statusEl) {
         statusEl.textContent = 'Logging in...';
         statusEl.style.display = 'block';
     }
 
     const result = await authService.login(email, password);
-    
+
     if (result.success) {
         if (statusEl) statusEl.textContent = 'Welcome back! Redirecting...';
         setTimeout(() => window.location.href = 'dashboard.html', 1000);
