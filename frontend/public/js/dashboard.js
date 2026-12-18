@@ -1,5 +1,86 @@
 // frontend/public/js/dashboard.js
 
+const THEME_STORAGE_KEY = 'projectify-theme';
+let isAnalyzing = false;
+
+// Update the theme toggle button icon and labels for the current theme.
+function updateThemeToggleButton() {
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    if (!themeToggleBtn) return;
+
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const icon = themeToggleBtn.querySelector('i');
+    const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+
+    themeToggleBtn.setAttribute('aria-label', label);
+    themeToggleBtn.title = label;
+    if (icon) {
+        icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+    }
+}
+
+// Apply a theme to the page and save the choice in localStorage.
+function applyTheme(theme) {
+    const nextTheme = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', nextTheme);
+    try {
+        localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    } catch (e) {
+        console.warn('Could not save theme preference:', e);
+    }
+    updateThemeToggleButton();
+}
+
+// Set up the theme toggle button.
+function initThemeToggle() {
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    if (!themeToggleBtn) return;
+
+    updateThemeToggleButton();
+
+    themeToggleBtn.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    });
+}
+
+// Show the loading overlay with an optional message.
+function showLoadingOverlay(message) {
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const loadingText = document.getElementById('loadingOverlayText');
+    if (loadingText) loadingText.textContent = message || 'Loading...';
+    if (loadingOverlay) loadingOverlay.style.display = 'flex';
+}
+
+// Hide the loading overlay and reset its message.
+function hideLoadingOverlay() {
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const loadingText = document.getElementById('loadingOverlayText');
+    if (loadingOverlay) loadingOverlay.style.display = 'none';
+    if (loadingText) loadingText.textContent = 'Loading...';
+}
+
+// Disable or re-enable all Analyze buttons and show a spinner on the clicked one.
+function setAnalyzeButtonsLoading(isLoading, activeButton) {
+    document.querySelectorAll('.analyze-btn').forEach((btn) => {
+        if (isLoading) {
+            if (!btn.dataset.originalHtml) {
+                btn.dataset.originalHtml = btn.innerHTML;
+            }
+            btn.disabled = true;
+            if (btn === activeButton) {
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+            }
+        } else {
+            btn.disabled = btn.dataset.permanentDisabled === 'true';
+            if (btn.dataset.originalHtml) {
+                btn.innerHTML = btn.dataset.originalHtml;
+                delete btn.dataset.originalHtml;
+            }
+        }
+    });
+}
+
 // Function to display user information
 function displayUserInfo() {
     // Try to get user from authService first, then apiService
@@ -26,8 +107,8 @@ function displayUserInfo() {
         }
         
         // Update avatar with first letter of name
-        const dropdownAvatarElement = document.querySelector('.dropdown-avatar i');
-        const smallAvatarElement = document.querySelector('.avatar-small i');
+        const dropdownAvatarElement = document.querySelector('.dropdown-avatar .avatar-initial');
+        const smallAvatarElement = document.querySelector('.avatar-small .avatar-initial');
         
         const firstLetter = displayName.charAt(0).toUpperCase();
         
@@ -218,7 +299,7 @@ function renderProjects(projects) {
         viewBtn.textContent = 'View Details';
         
         const analyzeBtn = document.createElement('button');
-        analyzeBtn.className = 'btn btn-primary';
+        analyzeBtn.className = 'btn btn-primary analyze-btn';
         analyzeBtn.textContent = 'Analyze with AI';
         
         // Use the projectId already found above (reuse the same variable)
@@ -232,7 +313,7 @@ function renderProjects(projects) {
             
             analyzeBtn.onclick = () => {
                 console.log('Analyze with AI - Project ID resolved:', projectId, 'from project:', project);
-                analyzeProject(projectId);
+                analyzeProject(projectId, analyzeBtn);
             };
         } else {
             viewBtn.disabled = true;
@@ -241,6 +322,7 @@ function renderProjects(projects) {
             viewBtn.style.cursor = 'not-allowed';
             
             analyzeBtn.disabled = true;
+            analyzeBtn.dataset.permanentDisabled = 'true';
             analyzeBtn.title = 'Cannot analyze: Project ID not found';
             analyzeBtn.style.opacity = '0.5';
             analyzeBtn.style.cursor = 'not-allowed';
@@ -366,16 +448,12 @@ async function viewProjectDetails(projectId) {
         return;
     }
     
+    showLoadingOverlay();
+    let loadFailed = false;
+
     try {
-        // Show loading overlay
-        const loadingOverlay = document.getElementById('loadingOverlay');
-        if (loadingOverlay) loadingOverlay.style.display = 'flex';
-        
         // Fetch project details
         const response = await apiService.projects.getById(projectId);
-        
-        // Hide loading overlay
-        if (loadingOverlay) loadingOverlay.style.display = 'none';
         
         // Extract project from response (API returns { message: '...', project: {...} })
         const project = response.project || response;
@@ -386,12 +464,12 @@ async function viewProjectDetails(projectId) {
         showProjectDetailsModal(project);
     } catch (error) {
         console.error('Error fetching project details:', error);
-        
-        // Hide loading overlay
-        const loadingOverlay = document.getElementById('loadingOverlay');
-        if (loadingOverlay) loadingOverlay.style.display = 'none';
-        
-        // Show error message
+        loadFailed = true;
+    } finally {
+        hideLoadingOverlay();
+    }
+
+    if (loadFailed) {
         alert('Failed to load project details. Please try again.');
     }
 }
@@ -423,7 +501,7 @@ function showProjectDetailsModal(project) {
     
     // Format AI score with color
     const score = project.aiScore || 0;
-    const scoreColor = score >= 80 ? '#10b981' : score >= 60 ? '#f59e0b' : '#ef4444';
+    const scoreColor = score >= 80 ? 'var(--success-color)' : score >= 60 ? 'var(--warning-color)' : 'var(--danger-color)';
     
     // Check if we have AI analysis data
     const hasAIStrengths = project.aiStrengths && project.aiStrengths.length > 0;
@@ -520,8 +598,8 @@ function showProjectDetailsModal(project) {
             ` : ''}
             
             <div class="modal-actions">
-                <button class="btn btn-primary" onclick="analyzeProject('${project.id || project._id || ''}')">
-                    <i class="fas fa-robot"></i> Re-analyze with AI
+                <button class="btn btn-primary analyze-btn" onclick="analyzeProject('${project.id || project._id || ''}', this)">
+                    Re-analyze with AI
                 </button>
                 <button class="btn btn-outline" onclick="closeProjectDetailsModal()">
                     Close
@@ -559,8 +637,13 @@ function closeProjectDetailsModal() {
 }
 
 // Function to analyze project with AI
-async function analyzeProject(projectId) {
+async function analyzeProject(projectId, triggerButton) {
     console.log('Analyze project with AI:', projectId);
+    
+    // Ignore extra clicks while an analysis is already running
+    if (isAnalyzing) {
+        return;
+    }
     
     // Validate projectId
     if (!projectId || projectId === 'undefined') {
@@ -569,16 +652,15 @@ async function analyzeProject(projectId) {
         return;
     }
     
+    isAnalyzing = true;
+    setAnalyzeButtonsLoading(true, triggerButton || null);
+    showLoadingOverlay('Analyzing project with AI...');
+    
+    let analysisFailed = false;
+
     try {
-        // Show loading overlay
-        const loadingOverlay = document.getElementById('loadingOverlay');
-        if (loadingOverlay) loadingOverlay.style.display = 'flex';
-        
         // Call API to re-analyze project
-        const result = await apiService.projects.analyze(projectId);
-        
-        // Hide loading overlay
-        if (loadingOverlay) loadingOverlay.style.display = 'none';
+        await apiService.projects.analyze(projectId);
         
         // Close project details modal if open
         closeProjectDetailsModal();
@@ -591,12 +673,16 @@ async function analyzeProject(projectId) {
         
     } catch (error) {
         console.error('Error analyzing project:', error);
-        
-        // Hide loading overlay
-        const loadingOverlay = document.getElementById('loadingOverlay');
-        if (loadingOverlay) loadingOverlay.style.display = 'none';
-        
-        // Show error message
+        analysisFailed = true;
+    } finally {
+        // Always restore buttons and hide the overlay on success and error
+        isAnalyzing = false;
+        hideLoadingOverlay();
+        setAnalyzeButtonsLoading(false);
+    }
+
+    // Show the error after the overlay and buttons are restored
+    if (analysisFailed) {
         alert('Failed to re-analyze project. Please try again.');
     }
 }
@@ -612,16 +698,12 @@ async function deleteProject(projectId, projectName) {
         return;
     }
     
+    showLoadingOverlay();
+    let deleteFailed = false;
+
     try {
-        // Show loading overlay
-        const loadingOverlay = document.getElementById('loadingOverlay');
-        if (loadingOverlay) loadingOverlay.style.display = 'flex';
-        
         // Call API to delete project
         await apiService.projects.delete(projectId);
-        
-        // Hide loading overlay
-        if (loadingOverlay) loadingOverlay.style.display = 'none';
         
         // Close project details modal if open
         closeProjectDetailsModal();
@@ -634,12 +716,12 @@ async function deleteProject(projectId, projectName) {
         
     } catch (error) {
         console.error('Error deleting project:', error);
-        
-        // Hide loading overlay
-        const loadingOverlay = document.getElementById('loadingOverlay');
-        if (loadingOverlay) loadingOverlay.style.display = 'none';
-        
-        // Show error message
+        deleteFailed = true;
+    } finally {
+        hideLoadingOverlay();
+    }
+
+    if (deleteFailed) {
         alert('Failed to delete project. Please try again.');
     }
 }
@@ -647,6 +729,9 @@ async function deleteProject(projectId, projectName) {
 // Initialize dashboard on page load
 document.addEventListener('DOMContentLoaded', async () => {
     console.log('Dashboard loading...');
+    
+    // Restore the saved theme and set up the toggle
+    initThemeToggle();
     
     try {
         // Wait for authService to be available
@@ -898,4 +983,9 @@ function showSection(sectionId) {
     if (dropdownItem) {
         dropdownItem.classList.add('active');
     }
+
+    // Update active top navigation link
+    document.querySelectorAll('.topnav-link').forEach(item => {
+        item.classList.toggle('active', item.dataset.section === sectionId);
+    });
 }

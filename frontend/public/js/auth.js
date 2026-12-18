@@ -64,7 +64,7 @@ class AuthService {
                         
                         if (isProtected) {
                             console.log('No session found, redirecting to login...');
-                            window.location.href = 'login.html';
+                            window.location.href = 'index.html';
                         }
                         apiService.clearAuth();
                     }
