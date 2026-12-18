@@ -1,258 +1,268 @@
-/* Authentication Modal Styles */
+/* Modals, authentication, and project details */
+
 .modal {
     display: none;
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.7);
+    inset: 0;
     z-index: 1000;
     align-items: center;
     justify-content: center;
-    animation: fadeIn 0.3s ease;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    padding: 20px;
+    overflow-y: auto;
+    background: var(--overlay-bg);
 }
 
 .modal-content {
-    background: white;
-    border-radius: var(--border-radius);
     width: 100%;
-    max-width: 450px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 440px;
+    margin: auto;
     overflow: hidden;
-    animation: slideUp 0.4s ease;
-}
-
-@keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(50px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    color: var(--ink);
+    background: var(--sheet);
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    box-shadow: 8px 8px 0 var(--shadow-hard);
 }
 
 .modal-header {
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    color: white;
-    padding: 25px 30px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 22px;
+    color: var(--ink);
+    background: var(--sheet);
+    border-bottom: 1px solid var(--ink);
 }
 
 .modal-header h3 {
-    font-size: 1.5rem;
-    font-weight: 600;
     margin: 0;
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
 }
 
 .close-btn {
-    background: none;
-    border: none;
-    color: white;
-    font-size: 2rem;
-    cursor: pointer;
-    line-height: 1;
-    padding: 0;
-    width: 30px;
-    height: 30px;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: var(--transition);
-    border-radius: 50%;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--field-border);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background-color var(--transition), border-color var(--transition);
 }
 
 .close-btn:hover {
-    background: rgba(255, 255, 255, 0.2);
+    background: var(--paper-deep);
+    border-color: var(--ink);
 }
 
 .modal-body {
-    padding: 30px;
     flex: 1;
+    padding: 22px 24px 26px;
     overflow-y: auto;
 }
 
-/* For large modals, adjust padding and overflow */
-.modal-content.large .modal-body {
-    padding: 25px 30px;
-    display: flex;
-    flex-direction: column;
-}
+/* Auth tabs */
 
-/* Auth Tabs */
 .auth-tabs {
     display: flex;
-    background: var(--light-gray);
-    border-radius: 10px;
-    padding: 5px;
-    margin-bottom: 30px;
+    gap: 24px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--rule);
 }
 
 .tab-btn {
-    flex: 1;
-    padding: 15px;
-    border: none;
+    margin-bottom: -1px;
+    padding: 0 0 12px;
+    font-family: var(--font-sans);
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: var(--muted);
     background: transparent;
-    font-family: 'Poppins', sans-serif;
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--gray-color);
+    border: none;
+    border-bottom: 2px solid transparent;
     cursor: pointer;
-    border-radius: 8px;
-    transition: var(--transition);
+    transition: color var(--transition), border-color var(--transition);
+}
+
+.tab-btn:hover {
+    color: var(--ink);
 }
 
 .tab-btn.active {
-    background: white;
-    color: var(--primary-color);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    color: var(--ink);
+    border-bottom-color: var(--accent);
 }
 
-.tab-btn:hover:not(.active) {
-    color: var(--primary-color);
-}
+/* Forms */
 
-/* Auth Forms */
 .auth-form {
     display: none;
 }
 
 .auth-form.active {
     display: block;
-    animation: fadeInForm 0.5s ease;
-}
-
-@keyframes fadeInForm {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
 }
 
 .form-group {
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 .form-group label {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
     font-weight: 500;
-    color: var(--dark-color);
-    font-size: 0.95rem;
+    color: var(--ink);
 }
 
-.form-group input {
+.form-group input,
+.form-group textarea,
+.form-group select {
     width: 100%;
-    padding: 15px;
-    border: 2px solid var(--light-gray);
-    border-radius: 10px;
-    font-family: 'Poppins', sans-serif;
-    font-size: 1rem;
-    transition: var(--transition);
-    background: white;
+    padding: 11px 12px;
+    font-family: var(--font-sans);
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--sheet);
+    border: 1px solid var(--field-border);
+    border-radius: 2px;
+    transition: border-color var(--transition), box-shadow var(--transition);
 }
 
-.form-group input:focus {
+.form-group textarea {
+    min-height: 112px;
+    resize: vertical;
+}
+
+.form-group select {
+    appearance: none;
+    cursor: pointer;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
     outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+    border-color: var(--ink);
+    box-shadow: 0 0 0 2px var(--highlight);
 }
 
-.form-group input::placeholder {
-    color: #adb5bd;
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.8;
+}
+
+.form-error {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--danger-color);
+}
+
+.form-group input.input-error,
+.form-group textarea.input-error {
+    border-color: var(--danger-color);
+}
+
+.form-group input.input-error:focus,
+.form-group textarea.input-error:focus {
+    border-color: var(--danger-color);
+    box-shadow: 0 0 0 2px var(--accent-soft);
 }
 
 .form-footer {
-    margin-top: 20px;
-    text-align: center;
+    margin-top: 16px;
+    font-size: 0.88rem;
 }
 
 .forgot-password {
-    color: var(--primary-color);
-    text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 500;
-    transition: var(--transition);
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .forgot-password:hover {
-    text-decoration: underline;
+    color: var(--ink);
 }
 
-/* Auth Status Messages */
+/* Status messages */
+
 .auth-status {
-    margin-top: 20px;
-    padding: 15px;
-    border-radius: 10px;
-    font-weight: 500;
-    text-align: center;
     display: none;
-    animation: fadeIn 0.3s ease;
+    margin-top: 18px;
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--paper);
+    border-left: 3px solid var(--ink);
 }
 
 .auth-status.success {
-    background: rgba(76, 201, 240, 0.1);
-    color: #4cc9f0;
-    border: 1px solid rgba(76, 201, 240, 0.3);
+    background: var(--paper);
+    border-left-color: var(--success-color);
+    color: var(--success-color);
 }
 
 .auth-status.error {
-    background: rgba(249, 65, 68, 0.1);
-    color: #f94144;
-    border: 1px solid rgba(249, 65, 68, 0.3);
+    background: var(--accent-soft);
+    border-left-color: var(--danger-color);
+    color: var(--danger-color);
 }
 
 .auth-status.info {
-    background: rgba(67, 97, 238, 0.1);
-    color: var(--primary-color);
-    border: 1px solid rgba(67, 97, 238, 0.3);
+    background: var(--paper);
+    border-left-color: var(--ink);
+    color: var(--ink-soft);
 }
 
-/* Password Strength Indicator */
+/* Password strength */
+
 .password-strength {
-    margin-top: 8px;
     height: 4px;
-    background: var(--light-gray);
-    border-radius: 2px;
+    margin-top: 8px;
     overflow: hidden;
+    background: var(--paper-deep);
 }
 
 .strength-bar {
-    height: 100%;
     width: 0;
-    transition: width 0.3s ease;
-    border-radius: 2px;
+    height: 100%;
+    border-radius: 0;
+    transition: width var(--transition);
 }
 
 .strength-bar.weak {
-    background: var(--danger-color);
     width: 33%;
+    background: var(--danger-color);
 }
 
 .strength-bar.medium {
-    background: var(--warning-color);
     width: 66%;
+    background: var(--warning-color);
 }
 
 .strength-bar.strong {
-    background: var(--success-color);
     width: 100%;
+    background: var(--success-color);
 }
 
-/* Loading State */
+/* Button loading state used by auth flow */
+
 .btn.loading {
     position: relative;
     color: transparent;
@@ -261,104 +271,74 @@
 .btn.loading::after {
     content: '';
     position: absolute;
-    width: 20px;
-    height: 20px;
-    border: 2px solid white;
-    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--sheet);
     border-top-color: transparent;
+    border-radius: 50%;
     animation: spin 0.8s linear infinite;
 }
 
-@keyframes spin {
-    to { transform: rotate(360deg); }
-}
+/* Project details modal */
 
-/* Responsive Auth Modal */
-@media (max-width: 576px) {
-    .modal-content {
-        max-width: 90%;
-        margin: 20px;
-    }
-    
-    .modal-header {
-        padding: 20px;
-    }
-    
-    .modal-body {
-        padding: 20px;
-    }
-    
-    .tab-btn {
-        padding: 12px;
-        font-size: 0.95rem;
-    }
-    
-    .form-group input {
-        padding: 12px;
-    }
-}
-
-/* Project Details Modal Styles */
 .modal-content.large {
-    max-width: 700px;
-    max-height: 85vh; /* Limit height to 85% of viewport */
     display: flex;
     flex-direction: column;
-    overflow: hidden; /* Hide overflow on the container */
+    max-width: 720px;
+    max-height: 86vh;
+    overflow: hidden;
 }
 
-.project-details {
+.modal .project-details {
     display: flex;
-    flex-direction: column;
-    gap: 24px;
     flex: 1;
-    overflow-y: auto; /* Make details scrollable */
-    padding-right: 5px; /* Space for scrollbar */
+    flex-direction: column;
+    gap: 18px;
+    overflow-y: auto;
+    padding-right: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule-strong, var(--ink)) transparent;
 }
 
-/* Custom scrollbar for project details */
-.project-details::-webkit-scrollbar {
+.modal .project-details::-webkit-scrollbar {
     width: 6px;
 }
 
-.project-details::-webkit-scrollbar-track {
-    background: #f1f1f1;
-    border-radius: 3px;
+.modal .project-details::-webkit-scrollbar-track {
+    background: transparent;
 }
 
-.project-details::-webkit-scrollbar-thumb {
-    background: #888;
-    border-radius: 3px;
-}
-
-.project-details::-webkit-scrollbar-thumb:hover {
-    background: #555;
+.modal .project-details::-webkit-scrollbar-thumb {
+    background: var(--rule);
 }
 
 .detail-section {
-    background: var(--light-gray);
-    border-radius: var(--border-radius);
-    padding: 20px;
+    padding: 18px 20px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
 }
 
 .detail-section h4 {
-    margin-top: 0;
-    margin-bottom: 16px;
-    color: var(--primary-color);
-    font-size: 1.2rem;
+    margin: 0 0 14px;
+    padding-bottom: 8px;
+    font-size: 1rem;
     font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    border-bottom: 1px solid var(--rule);
 }
 
 .detail-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 16px;
+    gap: 14px 20px;
 }
 
 .detail-item {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
+    min-width: 0;
 }
 
 .detail-item.full-width {
@@ -366,107 +346,99 @@
 }
 
 .detail-label {
-    font-weight: 600;
-    color: var(--gray-color);
-    font-size: 0.9rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--muted);
 }
 
 .detail-value {
-    color: var(--dark-color);
-    font-size: 1rem;
+    font-size: 0.96rem;
     line-height: 1.5;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+
+.detail-value a {
+    color: var(--ink);
+    text-decoration-color: var(--accent);
+    text-underline-offset: 3px;
+}
+
+.ai-feedback {
+    line-height: 1.55;
 }
 
 .strengths-list,
 .suggestions-list {
     margin: 0;
-    padding-left: 20px;
+    padding-left: 18px;
 }
 
 .strengths-list li,
 .suggestions-list li {
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     line-height: 1.5;
 }
 
 .strengths-list li {
-    color: #10b981;
+    color: var(--success-color);
 }
 
 .suggestions-list li {
-    color: #f59e0b;
+    color: var(--warning-color);
 }
 
 .tech-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 8px;
+    gap: 6px;
+    margin-top: 6px;
 }
 
 .tech-tag {
-    background: var(--primary-color);
-    color: white;
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: 500;
+    padding: 3px 8px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--sheet);
+    background: var(--ink);
+    border-radius: 0;
 }
 
 .modal-actions {
     display: flex;
-    gap: 12px;
     justify-content: flex-end;
-    padding-top: 20px;
-    border-top: 1px solid var(--light-gray);
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
 }
 
-/* Responsive adjustments for project details modal */
-@media (max-width: 768px) {
-    .modal-content.large {
-        max-width: 90%;
-        max-height: 90vh; /* Slightly more height on mobile */
-        margin: 20px;
+@media (max-width: 640px) {
+    .modal {
+        padding: 12px;
     }
-    
+
+    .modal-header {
+        padding: 16px 18px;
+    }
+
+    .modal-body {
+        padding: 18px;
+    }
+
+    .modal-content.large {
+        max-width: 100%;
+        max-height: 92vh;
+    }
+
     .detail-grid {
         grid-template-columns: 1fr;
     }
-    
+
     .modal-actions {
         flex-direction: column;
     }
-    
+
     .modal-actions .btn {
         width: 100%;
     }
-    
-    .modal-body {
-        padding: 20px;
-    }
-    
-    .modal-content.large .modal-body {
-        padding: 20px;
-    }
 }
-
-
-/* Inline Form Validation Errors */
-.form-error {
-    display: block;
-    color: #f94144;
-    font-size: 0.85rem;
-    margin-top: 6px;
-    font-weight: 500;
-}
-
-.form-group input.input-error {
-    border-color: #f94144;
-}
-
-.form-group input.input-error:focus {
-    border-color: #f94144;
-    box-shadow: 0 0 0 3px rgba(249, 65, 68, 0.1);
-}
-
-/* Dashboard-specific styles will be added in dashboard.css */

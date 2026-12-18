@@ -11,7 +11,7 @@ const getApiBaseUrl = () => {
   
   // If running on localhost, use local backend
   if (hostname === 'localhost' || hostname === '127.0.0.1') {
-    return 'http://127.0.0.1:5001/api';
+    return 'http://127.0.0.1:5000/api';
   }
   
   // If running on Netlify, use production backend URL
