@@ -3,82 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projectify AI - by sam-naan</title>
+    <title>Projectify AI — Project reviews for developers</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/auth.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="container">
         <header class="header">
-            <div class="logo">
-                <i class="fas fa-robot"></i>
+            <a class="logo" href="index.html" aria-label="Projectify AI home">
                 <h1>Projectify<span class="ai-text">AI</span></h1>
-            </div>
+            </a>
+            <a class="header-link" href="https://github.com/sam-naan/Projectify-AI" target="_blank" rel="noopener">View source on GitHub</a>
         </header>
 
         <main class="main-content">
             <section class="hero">
                 <div class="hero-content">
-                    <h2>Transform Your Projects with AI-Powered Insights</h2>
-                    <p class="subtitle">Submit your software projects, get intelligent analysis, scores, and improvement suggestions from advanced AI.</p>
+                    <h2>See your project the way a reviewer does.</h2>
+                    <p class="subtitle">Describe what you built. Projectify scores it, points out what works, and lists the fixes that will matter most.</p>
                     <div class="hero-buttons">
-                        <button id="loginHeroBtn" class="btn btn-outline btn-large">
-                            <i class="fas fa-sign-in-alt"></i> Log In
-                        </button>
-                        <button id="signupHeroBtn" class="btn btn-primary btn-large">
-                            <i class="fas fa-user-plus"></i> Sign Up
-                        </button>
+                        <button id="signupHeroBtn" class="btn btn-primary btn-large">Review a project</button>
+                        <button id="loginHeroBtn" class="btn btn-outline btn-large">Log in</button>
                     </div>
+                    <p class="hero-note">Works with a short description or a zip of your code.</p>
                 </div>
                 <div class="hero-image">
-                    <div class="dashboard-preview">
-                        <div class="preview-header">
-                            <div class="preview-dots">
-                                <span class="dot red"></span>
-                                <span class="dot yellow"></span>
-                                <span class="dot green"></span>
-                            </div>
-                            <span class="preview-title">Project Dashboard</span>
+                    <div class="review-sheet" aria-label="Sample project review">
+                        <div class="review-sheet-head">
+                            <span>Sample review</span>
+                            <span class="review-sheet-id">No. 014</span>
                         </div>
-                        <div class="preview-content">
-                            <div class="project-card preview">
-                                <div class="project-score">
-                                    <div class="score-circle">85</div>
-                                    <span class="score-label">AI Score</span>
-                                </div>
-                                <div class="project-details">
-                                    <h4>Upgrade Project</h4>
-                                    <p>A modernized version of the original project with improved performance and user experience.</p>
-                                    <div class="ai-suggestions">
-                                        <span class="suggestion-tag">Add tests</span>
-                                        <span class="suggestion-tag">Improve SEO</span>
-                                        <span class="suggestion-tag">Optimize images</span>
-                                    </div>
-                                </div>
+                        <div class="review-project">
+                            <div>
+                                <h3>Habit Loop</h3>
+                                <p>Habit tracker using React, Node, and Firestore</p>
                             </div>
+                            <div class="review-score">
+                                <span class="score-number">82</span><span class="score-denom">/100</span>
+                            </div>
+                        </div>
+                        <div class="review-criteria">
+                            <div class="criterion">
+                                <span>Code quality</span>
+                                <span class="criterion-bar"><i style="width: 86%"></i></span>
+                                <b>86</b>
+                            </div>
+                            <div class="criterion">
+                                <span>Architecture</span>
+                                <span class="criterion-bar"><i style="width: 78%"></i></span>
+                                <b>78</b>
+                            </div>
+                            <div class="criterion">
+                                <span>Documentation</span>
+                                <span class="criterion-bar"><i style="width: 74%"></i></span>
+                                <b>74</b>
+                            </div>
+                        </div>
+                        <div class="review-notes">
+                            <p class="review-note-label">What to fix next</p>
+                            <ul class="review-note-list">
+                                <li><mark>Add tests for the auth flow.</mark> Expired sessions are not covered yet.</li>
+                                <li>Split the dashboard page into smaller components.</li>
+                                <li>Add screenshots and setup steps to the README.</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
             </section>
-
         </main>
 
         <footer class="footer">
-            <div class="footer-content">
-                <div class="footer-logo">
-                    <i class="fas fa-robot"></i>
-                        <h3>     Projectify<span class="ai-text">AI</span></h3>
-                         <p>      AI-powered project analysis platform</p>
-                </div>
-                <div class="footer-links">
-                    <a href="#"><i class="fab fa-github"></i> sam-naan</a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Projectify AI. All rights reserved.</p>
-            </div>
+            <p>Projectify AI. Project reviews for developers.</p>
+            <a href="https://github.com/sam-naan" target="_blank" rel="noopener">GitHub: sam-naan</a>
         </footer>
     </div>
 
@@ -86,13 +86,13 @@
     <div id="authModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 id="modalTitle">Welcome Back</h3>
-                <button id="closeModal" class="close-btn">&times;</button>
+                <h3 id="modalTitle">Log in</h3>
+                <button id="closeModal" class="close-btn" type="button" aria-label="Close">&times;</button>
             </div>
             <div class="modal-body">
                 <div class="auth-tabs">
-                    <button id="tabLogin" class="tab-btn active">Log In</button>
-                    <button id="tabRegister" class="tab-btn">Sign Up</button>
+                    <button id="tabLogin" class="tab-btn active" type="button">Log in</button>
+                    <button id="tabRegister" class="tab-btn" type="button">Sign up</button>
                 </div>
                 
                 <form id="loginForm" class="auth-form active" novalidate>
@@ -104,9 +104,7 @@
                         <label for="loginPassword">Password</label>
                         <input type="password" id="loginPassword" placeholder="Enter your password" required>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-block">
-                        <i class="fas fa-sign-in-alt"></i> Log In
-                    </button>
+                    <button type="submit" class="btn btn-primary btn-block">Log in</button>
                     <div class="form-footer">
                         <a href="#" class="forgot-password">Forgot password?</a>
                     </div>
@@ -129,9 +127,7 @@
                         <label for="registerConfirmPassword">Confirm Password</label>
                         <input type="password" id="registerConfirmPassword" placeholder="Confirm your password" required>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-block">
-                        <i class="fas fa-user-plus"></i> Create Account
-                    </button>
+                    <button type="submit" class="btn btn-primary btn-block">Create account</button>
                 </form>
 
                 <div class="auth-status" id="authStatus"></div>
@@ -227,7 +223,7 @@
             tabRegister.classList.remove('active');
             loginForm.classList.add('active');
             registerForm.classList.remove('active');
-            modalTitle.textContent = 'Welcome Back';
+            modalTitle.textContent = 'Log in';
         }
 
         function showRegister() {
@@ -235,7 +231,7 @@
             tabLogin.classList.remove('active');
             registerForm.classList.add('active');
             loginForm.classList.remove('active');
-            modalTitle.textContent = 'Create Account';
+            modalTitle.textContent = 'Create an account';
         }
 
         // Event listeners
